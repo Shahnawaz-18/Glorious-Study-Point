@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Glorious Study Point</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span class="pill">🎓 Admissions Open 2025</span>
+      <span class="muted hide-mob">📞 +91-99999-99999</span>
+      <span class="muted hide-mob">✉️ info@brightfuture.com</span>
+    </div>
+    <div class="topbar-right">
+      <button id="themeBtn" class="btn btn-icon" type="button">🌙</button>
+    </div>
+  </div>
+</div>
+<header class="header" id="home">
+  <div class="container header-inner">
+    <a href="#home" class="brand">
+      <img class="brand-logo" src="logo.png" alt="Logo"/>
+      <div>
+        <h1><span class="grad-text">Glorious Study Point</span></h1>
+        <p class="muted small">Class 10 &amp; 12 · NEET/JEE Foundation · Since 2013</p>
+      </div>
+    </a>
+    <nav class="nav" id="desknav">
+      <a href="#home">Home</a>
+      <a href="#notices">Notices</a>
+      <a href="#toppers">Toppers</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#admission" class="nav-cta">Admission</a>
+    </nav>
+    <button class="hamburger" id="hamburger" type="button">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobnav" id="mobnav">
+  <a href="#home">🏠 Home</a>
+  <a href="#notices">🔔 Notices</a>
+  <a href="#toppers">🏆 Toppers</a>
+  <a href="#faculty">👨‍🏫 Faculty</a>
+  <a href="#about">ℹ️ About</a>
+  <a href="#gallery">📸 Gallery</a>
+  <a href="#contact">📍 Contact</a>
+  <a href="#admission" class="mob-cta">📝 Admission</a>
+</div>
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left fade-up">
+        <span class="badge badge-glow">🏆 #1 Coaching in the City</span>
+        <h2>Where <span class="grad-text">Bright Minds</span><br/>Meet <span class="grad-text">Great Teachers</span></h2>
+        <p class="muted">Personalized coaching for Class 10 &amp; 12 with daily practice, weekly tests, doubt sessions, and parent meetings. Join 3000+ successful students!</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary btn-lg" href="#admission">🎓 Apply Now</a>
+          <a class="btn btn-ghost btn-lg" href="#toppers">🏆 View Toppers</a>
+          <a class="btn btn-ghost btn-lg" href="#notices">🔔 Notifications</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat glass">
+            <div class="stat-icon">📅</div>
+            <div class="stat-val counter" data-target="12">0</div>
+            <div class="stat-lbl">Years</div>
+          </div>
+          <div class="stat glass">
+            <div class="stat-icon">👨‍🎓</div>
+            <div class="stat-val counter" data-target="3000">0</div>
+            <div class="stat-lbl">Students</div>
+          </div>
+          <div class="stat glass">
+            <div class="stat-icon">📊</div>
+            <div class="stat-val"><span class="counter" data-target="95">0</span>%</div>
+            <div class="stat-lbl">Pass Rate</div>
+          </div>
+          <div class="stat glass">
+            <div class="stat-icon">🏅</div>
+            <div class="stat-val counter" data-target="150">0</div>
+            <div class="stat-lbl">90%+ Scorers</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right fade-up delay1">
+        <div class="hero-card glass">
+          <h3>📢 Today's Highlight</h3>
+          <p class="muted" id="hlText">Loading...</p>
+          <div class="hero-card-row">
+            <span class="badge badge-yellow" id="hlTag">Notice</span>
+            <button class="btn btn-primary btn-sm" id="hlBtn">View</button>
+          </div>
+        </div>
+        <div class="hero-card glass">
+          <h3>⏰ Quick Info</h3>
+          <div class="qi">
+            <div class="qi-row"><span class="muted">Timing</span><strong>8AM – 7PM</strong></div>
+            <div class="qi-row"><span class="muted">Batches</span><strong>Morning &amp; Evening</strong></div>
+            <div class="qi-row"><span class="muted">Mode</span><strong>Online + Offline</strong></div>
+            <div class="qi-row"><span class="muted">Subjects</span><strong>All Subjects</strong></div>
+          </div>
+        </div>
+        <div class="hero-card glass">
+          <h3>📅 Upcoming Events</h3>
+          <div class="events" id="upcomingEvents"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section class="section" id="notices">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <div>
+          <h2>🔔 Notifications</h2>
+          <p class="muted">Exams, fees, batches, results, holiday notices.</p>
+        </div>
+        <div class="sec-right">
+          <input id="noticeSearch" class="input" type="search" placeholder="🔍 Search notices..."/>
+        </div>
+      </div>
+      <div class="ticker glass fade-up">
+        <div class="ticker-lbl">🔴 LIVE</div>
+        <div class="ticker-vp"><div class="ticker-track" id="tickerTrack"></div></div>
+      </div>
+      <div class="filter-tabs" id="noticeTabs">
+        <button class="tab-btn active" data-filter="all">All</button>
+        <button class="tab-btn" data-filter="exam">Exam</button>
+        <button class="tab-btn" data-filter="result">Result</button>
+        <button class="tab-btn" data-filter="fee">Fee</button>
+        <button class="tab-btn" data-filter="holiday">Holiday</button>
+        <button class="tab-btn" data-filter="batch">Batch</button>
+      </div>
+      <div class="grid g3" id="noticeGrid"></div>
+    </div>
+  </section>
+
+  <!-- TOP SCORERS -->
+  <section class="section sec-alt" id="toppers">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <div>
+          <h2>🏆 Top Scorers</h2>
+          <p class="muted">Class 10 &amp; 12 toppers with marks and photos.</p>
+        </div>
+        <div class="sec-right">
+          <select class="input" id="topperFilter">
+            <option value="all">All Classes</option>
+            <option value="10">Class 10</option>
+            <option value="12">Class 12</option>
+          </select>
+        </div>
+      </div>
+      <div class="toppers-podium" id="topperPodium"></div>
+      <div class="grid g4" id="topperGrid"></div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section class="section" id="faculty">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <div>
+          <h2>👨‍🏫 Our Faculty</h2>
+          <p class="muted">Expert teachers for board exam preparation.</p>
+        </div>
+      </div>
+      <div class="grid g4" id="teacherGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section sec-alt" id="about">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <div>
+          <h2>ℹ️ About the Institute</h2>
+          <p class="muted">Founder, awards, and what makes us different.</p>
+        </div>
+      </div>
+      <div class="about-grid fade-up">
+        <div class="about-card glass about-founder">
+          <h3>👤 Founder &amp; Proprietor</h3>
+          <div class="founder-inner">
+            <div class="avatar-wrap">
+              <img src="images/founder.jpg" alt="Founder" class="avatar"/>
+              <div class="avatar-ring"></div>
+            </div>
+            <div class="founder-info">
+              <p><strong>Name:</strong> Mr. Rajesh Kumar</p>
+              <p><strong>Role:</strong> Founder &amp; Proprietor</p>
+              <p><strong>Founded:</strong> 2013</p>
+              <p><strong>Qualification:</strong> M.Sc., B.Ed.</p>
+              <p><strong>Experience:</strong> 15+ Years</p>
+              <p class="muted small"><em>"Education builds character, confidence, and curiosity."</em></p>
+            </div>
+          </div>
+        </div>
+        <div class="about-card glass">
+          <h3>🏆 Awards</h3>
+          <ul class="fancy-list">
+            <li>🥇 Best Local Coaching Award 2022</li>
+            <li>🏅 100+ Students scored 90%+</li>
+            <li>🎖️ Excellence in Science 2021</li>
+            <li>📈 95%+ pass rate since 2015</li>
+            <li>🌟 Featured in Education Magazine</li>
+            <li>🎓 Top NEET/JEE Foundation Results</li>
+          </ul>
+        </div>
+        <div class="about-card glass">
+          <h3>💡 Why Choose Us</h3>
+          <ul class="fancy-list">
+            <li>✅ Small batch (max 25 students)</li>
+            <li>📝 Weekly tests + reports</li>
+            <li>🧠 Doubt classes + revision</li>
+            <li>📚 Notes, worksheets, PYQs</li>
+            <li>👨‍👩‍👧 Parent-teacher meetings</li>
+            <li>🎯 Personalized study plans</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-section fade-up">
+        <h3>📅 Our Journey</h3>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <div>
+          <h2>📸 Gallery</h2>
+          <p class="muted">Classrooms, events, and celebrations.</p>
+        </div>
+      </div>
+      <div class="gallery-grid fade-up" id="galleryGrid">
+        <div class="gal-item glass"><img src="images/gallery/image1.jpg" alt="Classroom"/><div class="gal-overlay"><span>🏫 Classroom</span></div></div>
+        <div class="gal-item glass"><img src="images/gallery/imange2.jpg" alt="Lab"/><div class="gal-overlay"><span>🔬 Science Lab</span></div></div>
+        <div class="gal-item glass"><img src="images/gallery/image3.jpg" alt="Library"/><div class="gal-overlay"><span>📖 Library</span></div></div>
+        <div class="gal-item glass"><img src="images/gallery/image4.jpg" alt="Annual Day"/><div class="gal-overlay"><span>🎉 Annual Day</span></div></div>
+        <div class="gal-item glass"><img src="images/gallery/image5.jpg" alt="Sports"/><div class="gal-overlay"><span>⚽ Sports Day</span></div></div>
+        <div class="gal-item glass"><img src="images/gallery/image6.jpg" alt="Awards"/><div class="gal-overlay"><span>🏆 Awards</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section sec-alt" id="contact">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <div>
+          <h2>📍 Contact Us</h2>
+          <p class="muted">Find us, call us, or message us anytime.</p>
+        </div>
+      </div>
+      <div class="contact-grid fade-up">
+        <div class="contact-card glass">
+          <div class="contact-icon">📍</div>
+          <h3>Address</h3>
+          <p class="muted">123 Education Street,<br/>Knowledge Nagar,<br/>Your City - 400001</p>
+        </div>
+        <div class="contact-card glass">
+          <div class="contact-icon">📞</div>
+          <h3>Phone</h3>
+          <p class="muted">+91-99999-99999<br/>+91-88888-88888<br/>Mon–Sat: 8AM–7PM</p>
+        </div>
+        <div class="contact-card glass">
+          <div class="contact-icon">✉️</div>
+          <h3>Email</h3>
+          <p class="muted">info@brightfuture.com<br/>admissions@brightfuture.com</p>
+        </div>
+        <div class="contact-card glass">
+          <div class="contact-icon">💬</div>
+          <h3>WhatsApp</h3>
+          <p class="muted">+91-99999-99999<br/>Quick replies within 1 hour</p>
+          <a href="https://wa.me/9999999999" class="btn btn-primary btn-btn-sm" target="_blank">💬 WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSION -->
+  <section class="section" id="admission">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <div>
+          <h2>📝 Admission / Enquiry</h2>
+          <p class="muted">Fill details and we will contact you within 24 hours.</p>
+        </div>
+      </div>
+      <div class="form-wrap fade-up">
+        <form id="enquiryForm" class="glass form-card" novalidate>
+          <h3>Student Enquiry Form</h3>
+          <p class="muted small">All fields marked * are required.</p>
+          <hr class="sep"/>
+          <div class="grid g2">
+            <div class="field">
+              <label for="sName">Student Name *</label>
+              <input class="input" id="sName" name="sName" required placeholder="Full name"/>
+              <small class="err" id="err-sName"></small>
+            </div>
+            <div class="field">
+              <label for="sClass">Class *</label>
+              <select class="input" id="sClass" name="sClass" required>
+                <option value="">Select Class</option>
+                <option value="9">9th</option>
+                <option value="10">10th</option>
+                <option value="11">11th</option>
+                <option value="12">12th</option>
+              </select>
+              <small class="err" id="err-sClass"></small>
+            </div>
+            <div class="field">
+              <label for="sPhone">Mobile Number *</label>
+              <input class="input" id="sPhone" name="sPhone" required inputmode="numeric" placeholder="10-digit number"/>
+              <small class="err" id="err-sPhone"></small>
+            </div>
+            <div class="field">
+              <label for="sEmail">Email (optional)</label>
+              <input class="input" id="sEmail" name="sEmail" type="email" placeholder="example@email.com"/>
+              <small class="err" id="err-sEmail"></small>
+            </div>
+            <div class="field">
+              <label for="sCourse">Course *</label>
+              <select class="input" id="sCourse" name="sCourse" required>
+                <option value="">Select Course</option>
+                <option value="boards">Board Exams (10/12)</option>
+                <option value="neet">NEET Foundation</option>
+                <option value="jee">JEE Foundation</option>
+                <option value="crash">Crash Course</option>
+                <option value="foundation">Foundation (9th)</option>
+              </select>
+              <small class="err" id="err-sCourse"></small>
+            </div>
+            <div class="field">
+              <label for="sCity">City *</label>
+              <input class="input" id="sCity" name="sCity" required placeholder="Your city"/>
+              <small class="err" id="err-sCity"></small>
+            </div>
+            <div class="field">
+              <label for="sParent">Parent Name *</label>
+              <input class="input" id="sParent" name="sParent" required placeholder="Parent/Guardian name"/>
+              <small class="err" id="err-sParent"></small>
+            </div>
+            <div class="field">
+              <label for="sSchool">Current School</label>
+              <input class="input" id="sSchool" name="sSchool" placeholder="School name"/>
+            </div>
+            <div class="field gfull">
+              <label for="sMsg">Message</label>
+              <textarea class="input" id="sMsg" name="sMsg" rows="3" placeholder="Any requirements or questions..."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">🚀 Submit Enquiry</button>
+            <button class="btn btn-ghost" id="resetBtn" type="button">🔄 Reset</button>
+          </div>
+          <p id="formStatus" class="form-status" role="status"></p>
+        </form>
+        <aside class="form-side">
+          <div class="glass side-card">
+            <h3>📋 Contact Info</h3>
+            <div class="side-info">
+              <p>📍 123 Education Street, Your City</p>
+              <p>📞 +91-99999-99999</p>
+              <p>✉️ info@brightfuture.com</p>
+              <p>⏰ Mon–Sat: 8AM – 7PM</p>
+            </div>
+            <hr class="sep"/>
+            <h4>📥 Downloads</h4>
+            <div class="downloads">
+              <a class="download-btn" href="#">📄 Fee Structure PDF</a>
+              <a class="download-btn" href="#">📄 Syllabus Plan PDF</a>
+              <a class="download-btn" href="#">📄 Test Schedule PDF</a>
+              <a class="download-btn" href="#">📄 Admission Form PDF</a>
+            </div>
+          </div>
+          <div class="glass side-card">
+            <h3>📊 Recent Enquiries</h3>
+            <p class="muted small">Total saved enquiries: <strong id="enquiryCount">0</strong></p>
+            <button class="btn btn-ghost btn-sm" id="viewEnquiries" type="button">View All</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo" class="footer-logo"/>
+        <div>
+          <h3><span class="grad-text">Glorious Study Point</span></h3>
+          <p class="muted small">Known For Quality</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#notices">Notifications</a>
+          <a href="#toppers">Top Scorers</a>
+          <a href="#faculty">Faculty</a>
+        </div>
+        <div class="footer-col">
+          <h4>Institute</h4>
+          <a href="#about">About Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+          <a href="#admission">Admission</a>
+        </div>
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <a href="#admission">Board Exams</a>
+          <a href="#admission">NEET Foundation</a>
+          <a href="#admission">JEE Foundation</a>
+          <a href="#admission">Crash Course</a>
+        </div>
+      </div>
+    </div>
+    <hr class="sep"/>
+    <div class="footer-bottom">
+      <p class="muted small">© <span id="yr"></span> Glorious Study Point. All rights reserved.</p>
+      <p class="muted small">Made with ❤️ for students</p>
+      <p class="muted small">Designed By Shahnawaz Akhtar</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-panel glass">
+    <div class="modal-head">
+      <h3 id="modalTitle">Title</h3>
+      <button class="btn btn-ghost btn-sm" id="modalClose">✕ Close</button>
+    </div>
+    <p class="muted small" id="modalMeta"></p>
+    <hr class="sep"/>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
